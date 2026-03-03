@@ -71,6 +71,7 @@ In **Settings → Local AI**, set the URL of your [LocalAI](https://localai.io/)
 - **Backend:** `backend/.env` — `RC_API_KEY`, `GST_API_KEY` for RC and GST verification APIs.
 
 ## Project structure
+<<<<<<< Updated upstream
 
 ```
 ev-flow-india-main/
@@ -102,3 +103,35 @@ ev-flow-india-main/
 
 Private / unlicensed unless stated otherwise.
 
+=======
+
+```
+ev-flow-india-main/
+├── src/
+│   ├── pages/          # Home, Chargers, Trips, Fleet, Garage, AIChat, Settings, Login
+│   ├── components/     # UI, home (dashboards), chargers, fleet, layout
+│   ├── contexts/       # User (role), Lang
+│   ├── lib/            # API hooks, translations, settings, localai client
+│   └── ...
+├── backend/
+│   └── server.js       # Express: /api/rc, /api/gst-verify, /api/vehicles, /api/chargers/...
+├── public/
+├── docs/
+└── ...
+```
+
+## API (backend)
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /api/vehicles?role=personal` | Single vehicle (SOC, range, model) for Personal dashboard |
+| `GET /api/chargers/realtime` | Fleet vehicles (for Fleet map) |
+| `GET /api/chargers/realtime?personal=true&lat=...&lng=...` | Nearby chargers (Mumbai) for Personal & Chargers page |
+| `GET /api/chargers/nearby?lat=...&lng=...` | Same nearby chargers (Mumbai) |
+| `GET /api/rc?plate=...` | Vehicle RC (VAHAN) — requires `RC_API_KEY` |
+| `GET /api/gst-verify?gstin=...` | GST verification — requires `GST_API_KEY` |
+
+## License
+
+Private / unlicensed unless stated otherwise.
+>>>>>>> Stashed changes
