@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 163 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 33 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 93%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 163 60% 90%;
+    --accent-foreground: 163 100% 25%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 163 100% 42%;
+    --radius: 0.75rem;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+    --ev-glow: 163 100% 42%;
+    --ev-orange: 33 100% 50%;
+    --ev-graphite: 0 0% 10%;
+    --ev-space: 210 25% 8%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 163 100% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 163 60% 90%;
+    --sidebar-accent-foreground: 163 100% 25%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 163 100% 42%;
+  }
+
+  .dark {
+    --background: 210 25% 8%;
+    --foreground: 210 40% 96%;
+    --card: 210 20% 12%;
+    --card-foreground: 210 40% 96%;
+    --popover: 210 20% 12%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 163 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 33 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 15% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 163 40% 15%;
+    --accent-foreground: 163 100% 60%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 15% 20%;
+    --input: 210 15% 20%;
+    --ring: 163 100% 42%;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+    --ev-glow: 163 100% 42%;
+    --ev-orange: 33 100% 50%;
+    --ev-graphite: 210 40% 96%;
+    --ev-space: 210 25% 8%;
+    --sidebar-background: 210 20% 10%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 163 100% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 163 40% 15%;
+    --sidebar-accent-foreground: 163 100% 60%;
+    --sidebar-border: 210 15% 20%;
+    --sidebar-ring: 163 100% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .ev-glow {
+    box-shadow: 0 0 20px hsl(163 100% 42% / 0.3), 0 0 60px hsl(163 100% 42% / 0.1);
+  }
+  .dark .ev-glow {
+    box-shadow: 0 0 24px hsl(173 100% 50% / 0.4), 0 0 48px hsl(163 100% 42% / 0.15);
+  }
+  .ev-glow-sm {
+    box-shadow: 0 0 10px hsl(163 100% 42% / 0.2);
+  }
+  .dark .ev-glow-sm {
+    box-shadow: 0 0 12px hsl(173 100% 50% / 0.35);
+  }
+  .ev-gradient {
+    background: linear-gradient(135deg, hsl(163 100% 42%), hsl(163 80% 35%));
+  }
+  .ev-gradient-orange {
+    background: linear-gradient(135deg, hsl(33 100% 50%), hsl(25 100% 45%));
+  }
+  .ev-orange-accent {
+    color: hsl(25 100% 45%);
+  }
+  .dark .ev-orange-accent {
+    color: hsl(33 100% 55%);
+  }
+  .glass-card {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  .glass-card-dark {
+    background: hsl(var(--card) / 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .dark .glass-card-dark {
+    background: hsl(var(--card) / 0.6);
+    border: 1px solid hsl(var(--border) / 0.4);
+  }
+  .text-gradient-teal {
+    background: linear-gradient(135deg, hsl(163 100% 42%), hsl(180 80% 50%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Fleet dashboard (Home): force Tremor/Flowbite to use app theme */
+.min-h-screen.bg-background [class*="tremor"],
+.min-h-screen.bg-background [class*="Tremor"] {
+  --tw-bg-opacity: 1;
+}
+.min-h-screen.bg-background [class*="Card"] {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--foreground));
+}
+.min-h-screen.bg-background [class*="Metric"] {
+  color: hsl(var(--foreground)) !important;
+}
+.min-h-screen.bg-background [class*="Text"] {
+  color: hsl(var(--muted-foreground)) !important;
+}
+.min-h-screen.bg-background table thead th {
+  background-color: hsl(var(--muted) / 0.5) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+.min-h-screen.bg-background table td {
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border)) !important;
+}
+.min-h-screen.bg-background table tbody tr:hover {
+  background-color: hsl(var(--muted) / 0.3) !important;
+}
+/* Flowbite drawer panel (right sidebar) */
+.bg-background ~ [class*="fixed"][class*="right-0"] .bg-white,
+.bg-background [id][class*="drawer"] .bg-white,
+[data-testid="flowbite-drawer"] .bg-white {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
+}
+
+/* Chargers page: Distance + Power dropdown triggers — solid background, app theme (override Flowbite) */
+.chargers-page .chargers-filters button[data-testid="flowbite-dropdown-target"] {
+  background: hsl(var(--card)) !important;
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 9999px !important;
+  padding: 0.375rem 0.75rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+.chargers-page .chargers-filters button[data-testid="flowbite-dropdown-target"]:hover {
+  background: hsl(var(--muted)) !important;
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+  opacity: 1 !important;
+}
+.chargers-page .chargers-filters button[data-testid="flowbite-dropdown-target"]:focus {
+  background: hsl(var(--card)) !important;
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Flowbite dropdown menu above map/list (portaled content) */
+[role="menu"] {
+  z-index: 50 !important;
+}
+
+/* SOC DonutChart — battery % only: green arc (SOC) + subtle track (Personal + Fleet)
+   Recharts: .recharts-pie > .recharts-pie-sector (per segment) > path. First segment = SOC. */
+.ev-donut-glow .recharts-pie-sector:first-child path {
+  fill: hsl(163 100% 42%) !important;
+  stroke: none !important;
+  filter: drop-shadow(0 0 8px hsl(163 100% 42% / 0.6));
+}
+.ev-donut-glow .recharts-pie-sector:last-child path {
+  fill: hsl(var(--muted) / 0.4) !important;
+  stroke: none !important;
+  filter: none;
+}
+.dark .ev-donut-glow .recharts-pie-sector:first-child path {
+  fill: hsl(163 100% 48%) !important;
+  filter: drop-shadow(0 0 10px hsl(173 100% 50% / 0.5));
+}
+.dark .ev-donut-glow .recharts-pie-sector:last-child path {
+  fill: hsl(var(--muted) / 0.35) !important;
+}
+.ev-donut-glow .recharts-sector {
+  stroke: none !important;
+}
+
+/* Leaflet overrides — same map styling for Personal (ChargerMap) and Fleet (FleetMap) */
+.leaflet-container {
+  background: hsl(var(--background)) !important;
+  border-radius: var(--radius);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 999px;
+}
+
+/* Pulse animation for charging */
+@keyframes pulse-teal {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(163 100% 42% / 0.4); }
+  50% { box-shadow: 0 0 0 12px hsl(163 100% 42% / 0); }
+}
+.pulse-charging {
+  animation: pulse-teal 2s ease-in-out infinite;
+}
